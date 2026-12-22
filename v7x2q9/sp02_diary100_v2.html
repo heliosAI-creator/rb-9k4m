@@ -422,4 +422,165 @@ h1{font-size:18px;color:#f6d58b;margin:4px 0} .meta{font-size:12px;color:#9fb0c8
 <script>
 function openM(img,cap){document.getElementById('mi').src=img.src;document.getElementById('mp').textContent=cap;document.getElementById('m').classList.add('on');}
 function flt(t,b){document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.card').forEach(c=>{c.style.display=(t==='all'||(t==='lip'?c.dataset.lip==='1':c.dataset.src===t))?'':'none';});}
-</script></body></html>
+</script><!-- IMJIN_STD_REVIEW_FORM_V1 -->
+<style>
+body{padding-bottom:84px !important}
+.std-rf{margin-top:8px;padding-top:8px;border-top:1px dashed #334155;display:flex;flex-direction:column;gap:6px}
+.std-rf-btns{display:flex;gap:6px}
+.std-rf-btn{flex:1;padding:7px 8px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer;text-align:center}
+.std-rf-btn.on-pass{background:#16a34a;border-color:#22c55e;color:#fff}
+.std-rf-btn.on-redo{background:#dc2626;border-color:#ef4444;color:#fff}
+.std-rf-ta{width:100%;min-height:54px;padding:7px 9px;border-radius:7px;border:1px solid #475569;background:#0b1120;color:#f8fafc;font-size:13px;line-height:1.4;resize:vertical;font-family:inherit;box-sizing:border-box}
+.std-rf-ta:focus{outline:none;border-color:#38bdf8}
+.std-rf-ta.has{border-color:#f59e0b;background:#1a1507}
+.card.std-pass{box-shadow:0 0 0 2px #22c55e !important}
+.card.std-redo{box-shadow:0 0 0 2px #ef4444 !important}
+.std-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(15,23,42,.97);border-top:1px solid #334155;padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;backdrop-filter:blur(8px)}
+.std-bar-cnt{font-size:12px;color:#cbd5e1;margin-right:auto}
+.std-bar-cnt b.p{color:#4ade80}.std-bar-cnt b.r{color:#f87171}.std-bar-cnt b.m{color:#fbbf24}
+.std-bar button{padding:7px 11px;border-radius:7px;border:1px solid #475569;background:#1e293b;color:#f8fafc;font-size:12px;font-weight:700;cursor:pointer}
+.std-bar button.primary{background:#2563eb;border-color:#3b82f6;color:#fff}
+.std-bar button.on{background:#d97706;border-color:#f59e0b;color:#fff}
+#std-out-modal{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.82);padding:16px;align-items:center;justify-content:center}
+#std-out-modal.on{display:flex}
+#std-out-box{width:min(680px,100%);max-height:85vh;background:#0f172a;border:1px solid #475569;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+#std-out-ta{width:100%;height:48vh;background:#020617;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:10px;font-size:12.5px;line-height:1.5;font-family:monospace;box-sizing:border-box}
+</style>
+<div class="std-bar" id="std-bar">
+  <div class="std-bar-cnt" id="std-cnt">PASS <b class="p">0</b> · 수정 <b class="r">0</b> · 메모 <b class="m">0</b></div>
+  <button id="std-only-btn" type="button">메모/수정만</button>
+  <button id="std-copy-btn" class="primary" type="button">📋 결과 복사</button>
+  <button id="std-dl-btn" type="button">💾 .txt</button>
+  <button id="std-clr-btn" type="button">초기화</button>
+</div>
+<div id="std-out-modal"><div id="std-out-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;color:#f8fafc;font-weight:700;font-size:14px">
+    <span id="std-out-msg">✅ 클립보드에 복사되었습니다 (채팅에 바로 붙여넣기 하세요)</span>
+    <button type="button" onclick="document.getElementById('std-out-modal').classList.remove('on')" style="padding:4px 10px;background:#334155;color:#fff;border:none;border-radius:6px;cursor:pointer">닫기</button>
+  </div>
+  <textarea id="std-out-ta" readonly></textarea>
+</div></div>
+<script>
+(function(){
+  const KEY = 'imjin_std_review_' + location.pathname.replace(/[^a-zA-Z0-9_-]/g, '_');
+  let S = { st: {}, memo: {} };
+  try { const raw = localStorage.getItem(KEY); if (raw) S = JSON.parse(raw); } catch(e){}
+  if (!S.st) S.st = {};
+  if (!S.memo) S.memo = {};
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const items = [];
+  let onlyFlag = false;
+
+  cards.forEach((card, idx) => {
+    const hd = card.querySelector('.head b, .head, h2, h3');
+    const label = (hd ? hd.textContent.trim().replace(/\s+/g, ' ') : ('CUT #' + (idx+1))).slice(0, 80);
+    const id = 'item_' + idx;
+    items.push({ id, label, card });
+
+    const body = card.querySelector('.body') || card;
+    const box = document.createElement('div');
+    box.className = 'std-rf';
+    box.innerHTML =
+      '<div class="std-rf-btns">' +
+        '<button type="button" class="std-rf-btn" data-act="PASS">✅ PASS</button>' +
+        '<button type="button" class="std-rf-btn" data-act="REDO">🔧 수정요청</button>' +
+      '</div>' +
+      '<textarea class="std-rf-ta" placeholder="수정 요청이나 메모를 적어주세요 (자동 저장)..."></textarea>';
+    body.appendChild(box);
+
+    const bPass = box.querySelector('[data-act="PASS"]');
+    const bRedo = box.querySelector('[data-act="REDO"]');
+    const ta = box.querySelector('textarea');
+
+    const syncCard = () => {
+      const st = S.st[id] || '';
+      const mm = (S.memo[id] || '').trim();
+      bPass.classList.toggle('on-pass', st === 'PASS');
+      bRedo.classList.toggle('on-redo', st === 'REDO');
+      card.classList.toggle('std-pass', st === 'PASS');
+      card.classList.toggle('std-redo', st === 'REDO');
+      ta.classList.toggle('has', !!mm);
+      if (onlyFlag) {
+        const keep = (st === 'REDO' || !!mm);
+        card.style.display = keep ? '' : 'none';
+      } else {
+        card.style.display = '';
+      }
+    };
+
+    ta.value = S.memo[id] || '';
+    bPass.onclick = () => { S.st[id] = (S.st[id] === 'PASS') ? '' : 'PASS'; save(); syncCard(); updateCount(); };
+    bRedo.onclick = () => { S.st[id] = (S.st[id] === 'REDO') ? '' : 'REDO'; save(); syncCard(); updateCount(); };
+    ta.oninput = () => {
+      S.memo[id] = ta.value;
+      if (ta.value.trim() && !S.st[id]) S.st[id] = 'REDO';
+      save(); syncCard(); updateCount();
+    };
+    items[idx].sync = syncCard;
+    items[idx].ta = ta;
+    syncCard();
+  });
+
+  function updateCount(){
+    let p=0, r=0, m=0;
+    items.forEach(it => {
+      if (S.st[it.id] === 'PASS') p++;
+      if (S.st[it.id] === 'REDO') r++;
+      if ((S.memo[it.id] || '').trim()) m++;
+    });
+    document.getElementById('std-cnt').innerHTML =
+      'PASS <b class="p">' + p + '</b> · 수정 <b class="r">' + r + '</b> · 메모 <b class="m">' + m + '</b>';
+  }
+  updateCount();
+
+  function buildText(){
+    const title = (document.querySelector('h1') ? document.querySelector('h1').textContent.trim() : document.title);
+    const out = ['[' + title + ' 검수 결과]', '========================================'];
+    let any = false;
+    items.forEach(it => {
+      const st = S.st[it.id] || '';
+      const mm = (S.memo[it.id] || '').trim();
+      if (st || mm) {
+        any = true;
+        out.push('- ' + it.label + ' : ' + (st || '메모') + (mm ? (' | ' + mm.replace(/
+/g, ' / ')) : ''));
+      }
+    });
+    if (!any) out.push('(체크/메모 없음)');
+    return out.join('
+');
+  }
+
+  document.getElementById('std-only-btn').onclick = function(){
+    onlyFlag = !onlyFlag;
+    this.classList.toggle('on', onlyFlag);
+    items.forEach(it => it.sync());
+  };
+  document.getElementById('std-copy-btn').onclick = async function(){
+    const txt = buildText();
+    let copied = false;
+    try { await navigator.clipboard.writeText(txt); copied = true; } catch(e){}
+    document.getElementById('std-out-ta').value = txt;
+    document.getElementById('std-out-msg').textContent = copied
+      ? '✅ 클립보드에 복사되었습니다 (채팅에 바로 붙여넣기 하세요)'
+      : '📋 아래 텍스트를 전체 선택해 복사하세요';
+    document.getElementById('std-out-modal').classList.add('on');
+  };
+  document.getElementById('std-dl-btn').onclick = function(){
+    const txt = buildText();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], {type:'text/plain;charset=utf-8'}));
+    a.download = (location.pathname.split('/').pop() || 'review').replace(/\.html$/,'') + '_검수결과.txt';
+    a.click();
+  };
+  document.getElementById('std-clr-btn').onclick = function(){
+    if (!confirm('이 보드의 PASS/수정 체크와 메모를 모두 지울까요?')) return;
+    S = { st: {}, memo: {} }; save();
+    items.forEach(it => { it.ta.value = ''; it.sync(); });
+    updateCount();
+  };
+})();
+</script>
+</body></html>
