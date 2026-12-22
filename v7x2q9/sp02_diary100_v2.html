@@ -422,7 +422,7 @@ h1{font-size:18px;color:#f6d58b;margin:4px 0} .meta{font-size:12px;color:#9fb0c8
 <script>
 function openM(img,cap){document.getElementById('mi').src=img.src;document.getElementById('mp').textContent=cap;document.getElementById('m').classList.add('on');}
 function flt(t,b){document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.card').forEach(c=>{c.style.display=(t==='all'||(t==='lip'?c.dataset.lip==='1':c.dataset.src===t))?'':'none';});}
-</script><!-- IMJIN_STD_REVIEW_FORM_V1 -->
+</script><!-- IMJIN_STD_REVIEW_FORM_V2 -->
 <style>
 body{padding-bottom:84px !important}
 .std-rf{margin-top:8px;padding-top:8px;border-top:1px dashed #334155;display:flex;flex-direction:column;gap:6px}
@@ -544,13 +544,11 @@ body{padding-bottom:84px !important}
       const mm = (S.memo[it.id] || '').trim();
       if (st || mm) {
         any = true;
-        out.push('- ' + it.label + ' : ' + (st || '메모') + (mm ? (' | ' + mm.replace(/
-/g, ' / ')) : ''));
+        out.push('- ' + it.label + ' : ' + (st || '메모') + (mm ? (' | ' + mm.replace(/\n/g, ' / ')) : ''));
       }
     });
     if (!any) out.push('(체크/메모 없음)');
-    return out.join('
-');
+    return out.join('\n');
   }
 
   document.getElementById('std-only-btn').onclick = function(){

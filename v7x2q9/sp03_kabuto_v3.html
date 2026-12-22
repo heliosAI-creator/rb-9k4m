@@ -512,7 +512,7 @@ function flt(mode, btn){
 }
 // Default view: 40-cut timeline order
 document.addEventListener('DOMContentLoaded', ()=>flt('cut_all', document.querySelector('.tab.on')));
-</script><!-- IMJIN_STD_REVIEW_FORM_V1 -->
+</script><!-- IMJIN_STD_REVIEW_FORM_V2 -->
 <style>
 body{padding-bottom:84px !important}
 .std-rf{margin-top:8px;padding-top:8px;border-top:1px dashed #334155;display:flex;flex-direction:column;gap:6px}
@@ -634,13 +634,11 @@ body{padding-bottom:84px !important}
       const mm = (S.memo[it.id] || '').trim();
       if (st || mm) {
         any = true;
-        out.push('- ' + it.label + ' : ' + (st || '메모') + (mm ? (' | ' + mm.replace(/
-/g, ' / ')) : ''));
+        out.push('- ' + it.label + ' : ' + (st || '메모') + (mm ? (' | ' + mm.replace(/\n/g, ' / ')) : ''));
       }
     });
     if (!any) out.push('(체크/메모 없음)');
-    return out.join('
-');
+    return out.join('\n');
   }
 
   document.getElementById('std-only-btn').onclick = function(){
