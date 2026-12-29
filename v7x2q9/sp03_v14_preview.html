@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>SP03 변형 투구와 사카야키 — v14.8 최종본 모바일 시사</title>
+<title>SP03 변형 투구와 사카야키 — v14.9 최종본 모바일 시사</title>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#8cf25a; --danger:#f85149; --ok:#3fb950; }
   * { box-sizing:border-box; }
@@ -33,17 +33,17 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>SP03 「변형 투구와 사카야키」 v14.8 최종본</h1>
+  <h1>SP03 「변형 투구와 사카야키」 v14.9 최종본</h1>
   <div class="meta">
-    <span class="badge">v14.8 최종본</span>
-    <span class="badge">92.67초</span>
-    <span class="badge">-15.40 LUFS / TP -1.84</span>
-    <span class="badge">pov_v5 무편집8초원테이크</span>
-    <span class="badge">순수휘파람+네이티브+챙!!</span>
+    <span class="badge">v14.9 최종본</span>
+    <span class="badge">91.95초</span>
+    <span class="badge">-15.34 LUFS / TP -1.84</span>
+    <span class="badge">무이음·손0px·옆투구이탈</span>
+    <span class="badge">연속비행음+챙!!파악!!!</span>
   </div>
 
   <div class="player-card">
-    <video id="vid" controls playsinline preload="metadata" src="sp03_v14_final.mp4?v=148"></video>
+    <video id="vid" controls playsinline preload="metadata" src="sp03_v14_final.mp4?v=149"></video>
     <div class="jumps">
       <button type="button" onclick="seekTo(0)">0:00 오프닝</button>
       <button type="button" onclick="seekTo(8.9)">0:09 군졸 립싱크</button>
@@ -53,11 +53,11 @@
       <button type="button" onclick="seekTo(60.4)">1:00 권준 립싱크</button>
       <button type="button" onclick="seekTo(66.2)">1:06 C25 난간교정</button>
       <button type="button" onclick="seekTo(71.8)">1:12 김시민·이광악</button>
-      <button type="button" onclick="seekTo(83.8)">1:24 무편집8초 원테이크</button>
-      <button type="button" onclick="seekTo(89.0)">1:29 180도회전·투구이탈</button>
-      <button type="button" onclick="seekTo(90.8)">1:31 챙!!+파악!!! 엔딩</button>
+      <button type="button" onclick="seekTo(83.8)">1:24 연속비행 원테이크</button>
+      <button type="button" onclick="seekTo(89.2)">1:29 무이음·옆투구이탈</button>
+      <button type="button" onclick="seekTo(90.5)">1:30 손0px·챙!!파악!!! 엔딩</button>
     </div>
-    <a class="dl-link" href="sp03_v14_final.mp4?v=148" download="SP03_v14_8_final.mp4">MP4 직접 내려받기 (23.0MB · v14.8)</a>
+    <a class="dl-link" href="sp03_v14_final.mp4?v=149" download="SP03_v14_9_final.mp4">MP4 직접 내려받기 (22.8MB · v14.9)</a>
   </div>
 
   <div class="review-card">
@@ -127,7 +127,7 @@
   };
 
   function buildText() {
-    var lines = ['[SP03 변형투구사카야키 v14.8 최종본 시사 결과]'];
+    var lines = ['[SP03 변형투구사카야키 v14.9 최종본 시사 결과]'];
     lines.push('판정: ' + (state.status || '미선택'));
     lines.push('메모: ' + (state.memo || '(없음)'));
     return lines.join('\n');
@@ -146,7 +146,7 @@
     var blob = new Blob([buildText()], { type: 'text/plain;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'sp03_v14_8_검수결과.txt';
+    a.download = 'sp03_v14_9_검수결과.txt';
     a.click();
     toast('.txt 저장 완료');
   };
