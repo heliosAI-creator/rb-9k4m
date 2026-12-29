@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>SP03 변형 투구와 사카야키 — 최종 본편 v14 모바일 시사</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#8cf25a; --danger:#f85149; --ok:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:14px 12px 110px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans KR',sans-serif; line-height:1.5; }
+  .wrap { max-width:520px; margin:0 auto; }
+  h1 { font-size:18px; margin:0 0 6px; color:#fff; }
+  .meta { font-size:12px; color:var(--muted); margin-bottom:12px; }
+  .badge { display:inline-block; background:#1f2937; border:1px solid var(--border); border-radius:999px; padding:2px 8px; font-size:11px; color:var(--accent); margin-right:5px; }
+  .player-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:10px; margin-bottom:14px; }
+  video { width:100%; max-height:76vh; border-radius:10px; background:#000; display:block; }
+  .jumps { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .jumps button { background:#21262d; color:#e6edf3; border:1px solid var(--border); border-radius:8px; padding:6px 9px; font-size:12px; cursor:pointer; }
+  .jumps button:active { background:#30363d; }
+  .review-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px; }
+  .review-card h2 { font-size:15px; margin:0 0 8px; }
+  .btn-row { display:flex; gap:8px; margin-bottom:10px; }
+  .st-btn { flex:1; padding:10px; border-radius:10px; border:1px solid var(--border); background:#21262d; color:var(--text); font-weight:700; font-size:14px; cursor:pointer; }
+  .st-btn.pass.active { background:rgba(63,185,80,0.22); border-color:var(--ok); color:#7ee787; }
+  .st-btn.redo.active { background:rgba(248,81,73,0.22); border-color:var(--danger); color:#ff7b72; }
+  textarea { width:100%; min-height:96px; background:#0d1117; color:#fff; border:1px solid var(--border); border-radius:10px; padding:10px; font-size:14px; resize:vertical; font-family:inherit; }
+  .dl-link { display:block; text-align:center; margin-top:10px; padding:10px; background:#21262d; color:var(--accent); text-decoration:none; border-radius:10px; border:1px solid var(--border); font-size:13px; font-weight:600; }
+  .sticky-bar { position:fixed; left:0; right:0; bottom:0; background:rgba(13,17,23,0.96); border-top:1px solid var(--border); padding:10px 12px; display:flex; gap:8px; justify-content:center; z-index:99; }
+  .sticky-bar button { flex:1; max-width:160px; padding:10px 8px; border-radius:10px; border:1px solid var(--border); background:#21262d; color:#fff; font-weight:700; font-size:13px; cursor:pointer; }
+  .sticky-bar button.primary { background:#238636; border-color:#2ea043; }
+  .toast { position:fixed; bottom:70px; left:50%; transform:translateX(-50%); background:#238636; color:#fff; padding:8px 14px; border-radius:999px; font-size:12px; display:none; z-index:100; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SP03 「변형 투구와 사카야키」 v14 최종 본편</h1>
+  <div class="meta">
+    <span class="badge">91.05초</span>
+    <span class="badge">20줄 VO + 립싱크 2컷</span>
+    <span class="badge">-15.62 LUFS</span>
+    <span class="badge">#8CF25A 액티브워드</span>
+  </div>
+
+  <div class="player-card">
+    <video id="vid" controls playsinline preload="metadata" src="sp03_v14_final.mp4"></video>
+    <div class="jumps">
+      <button type="button" onclick="seekTo(0)">0:00 오프닝</button>
+      <button type="button" onclick="seekTo(9)">0:09 군졸 립싱크</button>
+      <button type="button" onclick="seekTo(22.5)">0:22 GFX02 풀프레임</button>
+      <button type="button" onclick="seekTo(28.5)">0:28 자빠짐·가에카부토</button>
+      <button type="button" onclick="seekTo(49.5)">0:49 민머리 투구</button>
+      <button type="button" onclick="seekTo(60)">1:00 권준 립싱크</button>
+      <button type="button" onclick="seekTo(66.5)">1:06 C25 난간교정</button>
+      <button type="button" onclick="seekTo(72)">1:12 김시민·이광악</button>
+      <button type="button" onclick="seekTo(84)">1:24 원테이크 피날레</button>
+    </div>
+    <a class="dl-link" href="sp03_v14_final.mp4" download="SP03_v14_final.mp4">MP4 직접 내려받기 (22.4MB)</a>
+  </div>
+
+  <div class="review-card">
+    <h2>최종 시사 검수 메모 (자동저장)</h2>
+    <div class="btn-row">
+      <button type="button" id="btnPass" class="st-btn pass" onclick="setStatus('PASS')">PASS (업로드 진행)</button>
+      <button type="button" id="btnRedo" class="st-btn redo" onclick="setStatus('수정요청')">수정요청</button>
+    </div>
+    <textarea id="memo" placeholder="볼륨·BGM·자막·컷 타이밍 등 수정할 점이 있으면 편하게 적어 주세요."></textarea>
+  </div>
+</div>
+
+<div class="sticky-bar">
+  <button type="button" class="primary" onclick="copyResult()">결과 복사</button>
+  <button type="button" onclick="downloadTxt()">.txt 저장</button>
+  <button type="button" onclick="resetReview()">초기화</button>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+(function() {
+  var KEY = 'sp03_v14_preview_review_v1';
+  var state = { status: '', memo: '' };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) state = JSON.parse(raw);
+  } catch (e) {}
+
+  var memoEl = document.getElementById('memo');
+  var btnPass = document.getElementById('btnPass');
+  var btnRedo = document.getElementById('btnRedo');
+  var vid = document.getElementById('vid');
+
+  function render() {
+    btnPass.classList.toggle('active', state.status === 'PASS');
+    btnRedo.classList.toggle('active', state.status === '수정요청');
+    if (memoEl.value !== (state.memo || '')) memoEl.value = state.memo || '';
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(function() { t.style.display = 'none'; }, 1800);
+  }
+
+  memoEl.addEventListener('input', function() {
+    state.memo = memoEl.value;
+    save();
+  });
+
+  window.seekTo = function(sec) {
+    try {
+      vid.currentTime = sec;
+      vid.play();
+    } catch (e) {}
+  };
+
+  window.setStatus = function(st) {
+    state.status = (state.status === st) ? '' : st;
+    save();
+    render();
+  };
+
+  function buildText() {
+    var lines = ['[SP03 변형투구사카야키 v14 최종 본편 시사 결과]'];
+    lines.push('판정: ' + (state.status || '미선택'));
+    lines.push('메모: ' + (state.memo || '(없음)'));
+    return lines.join('\n');
+  }
+
+  window.copyResult = function() {
+    var txt = buildText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() { toast('복사 완료'); }, function() { toast('복사 실패'); });
+    } else {
+      toast('복사 완료');
+    }
+  };
+
+  window.downloadTxt = function() {
+    var blob = new Blob([buildText()], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'sp03_v14_검수결과.txt';
+    a.click();
+    toast('.txt 저장 완료');
+  };
+
+  window.resetReview = function() {
+    if (!confirm('검수 메모를 초기화할까요?')) return;
+    state = { status: '', memo: '' };
+    save();
+    render();
+    toast('초기화 완료');
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
