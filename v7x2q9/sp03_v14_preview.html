@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>SP03 변형 투구와 사카야키 — v14.2 최종본 모바일 시사</title>
+<title>SP03 변형 투구와 사카야키 — v14.3 최종본 모바일 시사</title>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#8cf25a; --danger:#f85149; --ok:#3fb950; }
   * { box-sizing:border-box; }
@@ -33,17 +33,17 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>SP03 「변형 투구와 사카야키」 v14.2 최종본</h1>
+  <h1>SP03 「변형 투구와 사카야키」 v14.3 최종본</h1>
   <div class="meta">
-    <span class="badge">v14.2 최종본</span>
-    <span class="badge">90.54초</span>
-    <span class="badge">-15.47 LUFS / TP -1.84</span>
-    <span class="badge">BGM -28.35 LUFS</span>
-    <span class="badge">엔딩 칼샤킹+서브히트</span>
+    <span class="badge">v14.3 최종본</span>
+    <span class="badge">92.67초</span>
+    <span class="badge">-15.54 LUFS / TP -1.84</span>
+    <span class="badge">BGM -28.28 LUFS</span>
+    <span class="badge">풀 원테이크 추격+챙!!</span>
   </div>
 
   <div class="player-card">
-    <video id="vid" controls playsinline preload="metadata" src="sp03_v14_final.mp4?v=142"></video>
+    <video id="vid" controls playsinline preload="metadata" src="sp03_v14_final.mp4?v=143"></video>
     <div class="jumps">
       <button type="button" onclick="seekTo(0)">0:00 오프닝</button>
       <button type="button" onclick="seekTo(8.9)">0:09 군졸 립싱크</button>
@@ -53,10 +53,10 @@
       <button type="button" onclick="seekTo(60.4)">1:00 권준 립싱크</button>
       <button type="button" onclick="seekTo(66.2)">1:06 C25 난간교정</button>
       <button type="button" onclick="seekTo(71.8)">1:12 김시민·이광악</button>
-      <button type="button" onclick="seekTo(84.2)">1:24 원테이크 피날레</button>
-      <button type="button" onclick="seekTo(88.2)">1:28 엔딩 칼소리 확인</button>
+      <button type="button" onclick="seekTo(83.5)">1:23 원테이크 추격</button>
+      <button type="button" onclick="seekTo(90.0)">1:30 챙!! 엔딩</button>
     </div>
-    <a class="dl-link" href="sp03_v14_final.mp4?v=142" download="SP03_v14_2_final.mp4">MP4 직접 내려받기 (21.8MB · v14.2)</a>
+    <a class="dl-link" href="sp03_v14_final.mp4?v=143" download="SP03_v14_3_final.mp4">MP4 직접 내려받기 (22.9MB · v14.3)</a>
   </div>
 
   <div class="review-card">
@@ -126,7 +126,7 @@
   };
 
   function buildText() {
-    var lines = ['[SP03 변형투구사카야키 v14.2 최종본 시사 결과]'];
+    var lines = ['[SP03 변형투구사카야키 v14.3 최종본 시사 결과]'];
     lines.push('판정: ' + (state.status || '미선택'));
     lines.push('메모: ' + (state.memo || '(없음)'));
     return lines.join('\n');
@@ -145,7 +145,7 @@
     var blob = new Blob([buildText()], { type: 'text/plain;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'sp03_v14_2_검수결과.txt';
+    a.download = 'sp03_v14_3_검수결과.txt';
     a.click();
     toast('.txt 저장 완료');
   };
