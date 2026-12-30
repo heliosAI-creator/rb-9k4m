@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>SP03 변형 투구와 사카야키 — v14.11 최종본 모바일 시사</title>
+<title>SP03 변형 투구와 사카야키 — v15 리컷판 (~70초 · 콜드오픈) 모바일 시사</title>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#8cf25a; --danger:#f85149; --ok:#3fb950; }
   * { box-sizing:border-box; }
@@ -33,31 +33,29 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>SP03 「변형 투구와 사카야키」 v14.11 최종본</h1>
+  <h1>SP03 「변형 투구와 사카야키」 v15 리컷판 (~70초 · 콜드오픈)</h1>
   <div class="meta">
-    <span class="badge">v14.11 최종본</span>
-    <span class="badge">92.80초</span>
-    <span class="badge">-15.28 LUFS / TP -1.80</span>
-    <span class="badge">화살박힘 3곳 보강</span>
-    <span class="badge">단일8.2초 슈우우욱~~~~+팍!!</span>
+    <span class="badge">v15 리컷판 (~70초 · 콜드오픈)</span>
+    <span class="badge">70.49초</span>
+    <span class="badge">-15.42 LUFS / TP -1.93</span>
+    <span class="badge">정지스틸 0건 · 15블록</span>
+    <span class="badge">화살박힘 3곳+단일8.2초 슈우우욱</span>
   </div>
 
   <div class="player-card">
-    <video id="vid" controls playsinline preload="metadata" src="sp03_v14_final.mp4?v=1411"></video>
+    <video id="vid" controls playsinline preload="metadata" src="sp03_v14_final.mp4?v=150"></video>
     <div class="jumps">
-      <button type="button" onclick="seekTo(0)">0:00 오프닝</button>
-      <button type="button" onclick="seekTo(8.9)">0:09 군졸 립싱크</button>
-      <button type="button" onclick="seekTo(22.8)">0:23 GFX02 풀프레임</button>
-      <button type="button" onclick="seekTo(27.6)">0:28 자빠짐·가에카부토(통합)</button>
-      <button type="button" onclick="seekTo(49.3)">0:49 민머리 투구</button>
-      <button type="button" onclick="seekTo(60.4)">1:00 권준 립싱크</button>
-      <button type="button" onclick="seekTo(65.8)">1:06 ★당포 화살정타(67.35s)</button>
-      <button type="button" onclick="seekTo(71.8)">1:12 김시민·이광악</button>
-      <button type="button" onclick="seekTo(77.4)">1:17 ★금가면 화살정타(78.42s)</button>
-      <button type="button" onclick="seekTo(83.8)">1:24 단일8.2초 슈우우욱</button>
-      <button type="button" onclick="seekTo(91.0)">1:31 ★피날레 화살박힘+챙파악</button>
+      <button type="button" onclick="seekTo(0)">0:00 ★권준 콜드오픈</button>
+      <button type="button" onclick="seekTo(5.0)">0:05 ★당포 화살정타</button>
+      <button type="button" onclick="seekTo(10.8)">0:10 브리지(L14트림)</button>
+      <button type="button" onclick="seekTo(14.2)">0:14 군졸 립싱크</button>
+      <button type="button" onclick="seekTo(27.3)">0:27 자빠짐·가에카부토</button>
+      <button type="button" onclick="seekTo(33.3)">0:33 사카야키 12초</button>
+      <button type="button" onclick="seekTo(45.6)">0:45 ★진주성 진입</button>
+      <button type="button" onclick="seekTo(54.1)">0:54 ★이광악 정타</button>
+      <button type="button" onclick="seekTo(61.9)">1:01 ★8초 원테이크 피날레</button>
     </div>
-    <a class="dl-link" href="sp03_v14_final.mp4?v=1411" download="SP03_v14_11_final.mp4">MP4 직접 내려받기 (22.9MB · v14.11)</a>
+    <a class="dl-link" href="sp03_v14_final.mp4?v=150" download="SP03_v15_recut_70s.mp4">MP4 직접 내려받기 (17.9MB · v15 리컷판)</a>
   </div>
 
   <div class="review-card">
@@ -127,7 +125,7 @@
   };
 
   function buildText() {
-    var lines = ['[SP03 변형투구사카야키 v14.11 최종본 시사 결과]'];
+    var lines = ['[SP03 변형투구사카야키 v15 리컷판(~70초) 시사 결과]'];
     lines.push('판정: ' + (state.status || '미선택'));
     lines.push('메모: ' + (state.memo || '(없음)'));
     return lines.join('\n');
@@ -146,7 +144,7 @@
     var blob = new Blob([buildText()], { type: 'text/plain;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'sp03_v14_11_검수결과.txt';
+    a.download = 'sp03_v15_recut_검수결과.txt';
     a.click();
     toast('.txt 저장 완료');
   };
