@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>SP03 변형 투구와 사카야키 — v16.1 3막 교차 풀버전 (L06 4층 공학 조립) 모바일 시사</title>
+<title>SP03 변형 투구와 사카야키 — v16.2 3막 교차 풀버전 (L06 C14 와이드 4층 조립) 모바일 시사</title>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#8cf25a; --danger:#f85149; --ok:#3fb950; }
   * { box-sizing:border-box; }
@@ -33,9 +33,9 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>SP03 「변형 투구와 사카야키」 v16.1 3막 교차 풀버전</h1>
+  <h1>SP03 「변형 투구와 사카야키」 v16.2 3막 교차 풀버전</h1>
   <div class="meta">
-    <span class="badge">v16.1 (L06 4층 공학 조립)</span>
+    <span class="badge">v16.2 (L06 C14 와이드 4층 조립)</span>
     <span class="badge">88.15초</span>
     <span class="badge">-15.49 LUFS / TP -1.80</span>
     <span class="badge">0초티저·3회 사이다 교차</span>
@@ -43,11 +43,11 @@
   </div>
 
   <div class="player-card">
-    <video id="vid" controls playsinline preload="metadata" src="sp03_v14_final.mp4?v=161"></video>
+    <video id="vid" controls playsinline preload="metadata" src="sp03_v14_final.mp4?v=162"></video>
     <div class="jumps">
       <button type="button" onclick="seekTo(0)">0:00 ★화살 티저(2s)</button>
       <button type="button" onclick="seekTo(2.0)">0:02 군졸 립싱크</button>
-      <button type="button" onclick="seekTo(15.2)">0:15 ★공학 4층 조립</button>
+      <button type="button" onclick="seekTo(15.2)">0:15 ★C14 와이드 4층 조립</button>
       <button type="button" onclick="seekTo(26.2)">0:26 ★권준 1차 사이다</button>
       <button type="button" onclick="seekTo(38.5)">0:39 ★당포 화살정타</button>
       <button type="button" onclick="seekTo(44.3)">0:44 ★사카야키 전환</button>
@@ -56,7 +56,7 @@
       <button type="button" onclick="seekTo(71.8)">1:12 ★이광악 정타</button>
       <button type="button" onclick="seekTo(79.6)">1:19 ★원테이크 피날레</button>
     </div>
-    <a class="dl-link" href="sp03_v14_final.mp4?v=161" download="SP03_v16_1_3act_88s.mp4">MP4 직접 내려받기 (21.7MB · v16.1 풀버전)</a>
+    <a class="dl-link" href="sp03_v14_final.mp4?v=162" download="SP03_v16_2_3act_88s.mp4">MP4 직접 내려받기 (21.7MB · v16.2 풀버전)</a>
   </div>
 
   <div class="review-card">
@@ -126,7 +126,7 @@
   };
 
   function buildText() {
-    var lines = ['[SP03 변형투구사카야키 v16.1 3막 교차 풀버전(L06 4층조립) 시사 결과]'];
+    var lines = ['[SP03 변형투구사카야키 v16.2 3막 교차 풀버전(L06 C14와이드) 시사 결과]'];
     lines.push('판정: ' + (state.status || '미선택'));
     lines.push('메모: ' + (state.memo || '(없음)'));
     return lines.join('\n');
@@ -145,7 +145,7 @@
     var blob = new Blob([buildText()], { type: 'text/plain;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'sp03_v16_1_3act_검수결과.txt';
+    a.download = 'sp03_v16_2_3act_검수결과.txt';
     a.click();
     toast('.txt 저장 완료');
   };
